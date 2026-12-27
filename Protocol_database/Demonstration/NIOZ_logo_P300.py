@@ -3,13 +3,12 @@ simulate = True
 # This region contains basic python/opentrons stuff
 # =============================================================================
 #### Import opentrons protocol API v2
-import os
-
 from opentrons import protocol_api
 #### For simulating in the app, set pathway to modules
 import sys
 sys.path.append("O:/")
 sys.path.append("/mnt/c/Program files/Opentrons")
+sys.path.append("/home/maartje/GitHub/OT2/")
 
 #### Import mollab protocol module
 from data.user_storage.mollab_modules import LabWare_v4 as LW
@@ -195,7 +194,6 @@ def run(protocol: protocol_api.ProtocolContext):
                                                                                     batch_volume,
                                                                                     current_height, 
                                                                                     'filling')
-                    
                     # Aspirate from multiple wells
                     for well in batch:
                         p300.aspirate(protocol.params.transfer_volume,

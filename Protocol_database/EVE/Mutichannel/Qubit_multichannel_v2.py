@@ -1,7 +1,7 @@
 # IMPORT STATEMENTS============================================================
 # This region contains basic python/opentrons stuff
 # =============================================================================
-simulate = False
+simulate = True
 #### Import opentrons protocol API v2
 from opentrons import protocol_api
 #### Import math 
@@ -10,6 +10,7 @@ import math ## To do some calculations
 import sys
 sys.path.append("O:/")
 sys.path.append("/mnt/c/Program files/Opentrons")
+sys.path.append("/home/maartje/GitHub/OT2/")
 #### Import mollab protocol module
 from data.user_storage.mollab_modules import Pipetting_Modules_v5 as PM
 from data.user_storage.mollab_modules import LabWare_v3 as LW
@@ -52,7 +53,7 @@ def add_parameters(parameters: protocol_api.Parameters):
                        default=2,
                        minimum=1,
                        maximum=10,
-                       unit="samples")
+                       unit="µL")
     parameters.add_str(variable_name="sample_tube_type",    
                        display_name="Sample tube type",
                        choices=[
@@ -68,7 +69,7 @@ def add_parameters(parameters: protocol_api.Parameters):
                        default=2,
                        minimum=1,
                        maximum=10,
-                       unit="samples")
+                       unit="µL")
     parameters.add_int(variable_name="starting_column",
                        display_name="Starting Column",
                        description="For reusing a plate, where to start?",
@@ -118,7 +119,12 @@ def run(protocol: protocol_api.ProtocolContext):
     #### Starting tips  
     # Combining the row-variable with the column-variable to create starting tip
     starting_tip_p20 = "A1"
-    starting_tip_p300 = plankton.starting_tip_p300_row + str(plankton.starting_tip_p300_column)
+    if plankton.starting_tip_p300_row == 'this_is_not_false':
+        starting_tip_p300_row = 'F'
+    else:
+        starting_tip_p300_row = plankton.starting_tip_p300_row
+    # Combining the row-variable with the column-variable to create starting tip
+    starting_tip_p300 = starting_tip_p300_row + str(plankton.starting_tip_p300_column)
 # =============================================================================
 
 # CALCULATED AND SET VARIABLES=================================================
@@ -232,8 +238,7 @@ def run(protocol: protocol_api.ProtocolContext):
                                            amount = 1,
                                            deck_positions = [1], 
                                            protocol = protocol)
-    used_wells = list(range())
-    
+
     #### Standard tubes
     standard_tubes  = []
     for i in range(plankton.number_of_standard_dilutions):
@@ -255,11 +260,14 @@ def run(protocol: protocol_api.ProtocolContext):
                                        amount = 1,
                                        deck_positions = [3], 
                                        protocol = protocol)
+    
+    # Check where to start in the plate
+    used_wells = list(range(8*(plankton.starting_column - 1)))
     # Standard destinations    
     standard_wells = []
     replica_standards = int(8 / plankton.number_of_standard_dilutions)
     for i in range(plankton.number_of_standard_dilutions):
-        skip = list(range(len(standard_wells)))
+        skip = used_wells + list(range(len(standard_wells)))
         destination = LW.tube_locations(source_racks = Qbit_plate,
                                         specific_columns = False,
                                         skip_wells = skip,
@@ -271,11 +279,13 @@ def run(protocol: protocol_api.ProtocolContext):
     # Sample destinations    
     sample_wells = LW.tube_locations(source_racks = Qbit_plate,
                                      specific_columns = False,
-                                     skip_wells = list(range(len(standard_wells))),
+                                     skip_wells = used_wells + list(range(len(standard_wells))),
                                      number_of_tubes = plankton.number_of_samples,
                                      reagent_type = "samples",                                     
                                      volume = 50,
                                      protocol = protocol)
+    if len(used_wells) + len(standard_wells) + plankton.number_of_samples > 96:
+        protocol.pause("This will not fit into the plate")
 ## ============================================================================        
 
 ## LIGHTS======================================================================
@@ -286,7 +296,7 @@ def run(protocol: protocol_api.ProtocolContext):
 
 ## COMMENTS====================================================================
 ## ============================================================================
-    protocol.pause(f'Provide {number_of_Qmix_tubes} {Qmix_tube_type} containing ' +
+    protocol.comment(f'Provide {number_of_Qmix_tubes} {Qmix_tube_type} containing ' +
                      f'{Qmix_start_volume} µL of Qubit mix in A1 on slot 9')   
 ## ============================================================================
 

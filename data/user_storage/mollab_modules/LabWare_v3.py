@@ -186,7 +186,10 @@ def loading_tube_racks(simulate,
                  'noncustom'],
             'tipone_box_250ml_reservoir':
                 ['tipone_box_250ml_reservoir',
-                 'custom']
+                 'custom'],
+            'integra_3_reservoir_10000ul':
+                ['integra_3_reservoir_10000ul',
+                 'custom'],
             }
     
     tube_racks = []

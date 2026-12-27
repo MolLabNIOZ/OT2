@@ -1,0 +1,6 @@
+#### For simulating in the app, set pathway to modules
+import sys
+sys.path.append("O:/")
+sys.path.append("/mnt/c/Program files/Opentrons")
+sys.path.append("/home/maartje/GitHub/OT2/")
+

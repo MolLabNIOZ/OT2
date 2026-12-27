@@ -1,7 +1,7 @@
 # IMPORT STATEMENTS============================================================
 # This region contains basic python/opentrons stuff
 # =============================================================================
-simulate = False
+simulate = True
 #### Import opentrons protocol API v2
 from opentrons import protocol_api
 #### Import math 
@@ -10,6 +10,7 @@ import math ## To do some calculations
 import sys
 sys.path.append("O:/")
 sys.path.append("/mnt/c/Program files/Opentrons")
+sys.path.append("/home/maartje/GitHub/OT2/")
 #### Import mollab protocol module
 from data.user_storage.mollab_modules import Pipetting_Modules_v5 as PM
 from data.user_storage.mollab_modules import LabWare_v3 as LW
@@ -52,7 +53,7 @@ def add_parameters(parameters: protocol_api.Parameters):
                        default=2,
                        minimum=1,
                        maximum=10,
-                       unit="samples")
+                       unit="µL")
     parameters.add_str(variable_name="sample_tube_type",    
                        display_name="Sample tube type",
                        choices=[
@@ -68,7 +69,7 @@ def add_parameters(parameters: protocol_api.Parameters):
                        default=2,
                        minimum=1,
                        maximum=10,
-                       unit="samples")
+                       unit="µL")
     #### Starting tips
     # P300
     parameters.add_str(variable_name="starting_tip_p300_row",    
@@ -111,7 +112,12 @@ def run(protocol: protocol_api.ProtocolContext):
     #### Starting tips  
     # Combining the row-variable with the column-variable to create starting tip
     starting_tip_p20 = "A1"
-    starting_tip_p300 = plankton.starting_tip_p300_row + str(plankton.starting_tip_p300_column)
+    if plankton.starting_tip_p300_row == 'this_is_not_false':
+        starting_tip_p300_row = 'F'
+    else:
+        starting_tip_p300_row = plankton.starting_tip_p300_row
+    # Combining the row-variable with the column-variable to create starting tip
+    starting_tip_p300 = starting_tip_p300_row + str(plankton.starting_tip_p300_column)
 # =============================================================================
 
 # CALCULATED AND SET VARIABLES=================================================
@@ -277,7 +283,7 @@ def run(protocol: protocol_api.ProtocolContext):
 
 ## COMMENTS====================================================================
 ## ============================================================================
-    protocol.pause(f'Provide {number_of_Qmix_tubes} {Qmix_tube_type} containing ' +
+    protocol.comment(f'Provide {number_of_Qmix_tubes} {Qmix_tube_type} containing ' +
                      f'{Qmix_start_volume} µL of Qubit mix in A1 on slot 9')   
 ## ============================================================================
 

@@ -1,4 +1,4 @@
-simulate = False
+simulate = True
 # IMPORT STATEMENTS============================================================
 # This region contains basic python/opentrons stuff
 # =============================================================================
@@ -8,9 +8,11 @@ from opentrons import protocol_api
 import sys
 sys.path.append("O:/")
 sys.path.append("/mnt/c/Program files/Opentrons")
+sys.path.append("/home/maartje/GitHub/OT2/")
 #### Import mollab protocol module
 from data.user_storage.mollab_modules import LabWare_v4 as LW
 from data.user_storage.mollab_modules import VolumeTracking as VT
+
 ####
 import random
 

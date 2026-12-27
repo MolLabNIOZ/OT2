@@ -1,7 +1,7 @@
 # IMPORT STATEMENTS============================================================
 # This region contains basic python/opentrons stuff
 # =============================================================================
-simulate = False
+simulate = True
 #### Import opentrons protocol API v2
 from opentrons import protocol_api
 #### Import math 
@@ -10,6 +10,7 @@ import math ## To do some calculations
 import sys
 sys.path.append("O:/")
 sys.path.append("/mnt/c/Program files/Opentrons")
+sys.path.append("/home/maartje/GitHub/OT2/")
 #### Import mollab protocol module
 from data.user_storage.mollab_modules import Pipetting_Modules as PM
 from data.user_storage.mollab_modules import LabWare as LW
@@ -195,7 +196,7 @@ def run(protocol: protocol_api.ProtocolContext):
         starting_tip_p20_row = plankton.starting_tip_p20_row
     if plankton.starting_tip_p300_row == 'this_is_not_false':
         starting_tip_p300_row = 'F'
-    else:
+    else:  
         starting_tip_p300_row = plankton.starting_tip_p300_row
     
     # Combining the row-variable with the column-variable to create starting tip

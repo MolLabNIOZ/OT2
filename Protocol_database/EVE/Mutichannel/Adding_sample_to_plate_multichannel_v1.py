@@ -1,7 +1,7 @@
 # IMPORT STATEMENTS============================================================
 # This region contains basic python/opentrons stuff
 # =============================================================================
-simulate = False
+simulate = True
 #### Import opentrons protocol API v2
 from opentrons import protocol_api
 #### Import math 
@@ -10,6 +10,7 @@ import math ## To do some calculations
 import sys
 sys.path.append("O:/")
 sys.path.append("/mnt/c/Program files/Opentrons")
+sys.path.append("/home/maartje/GitHub/OT2/")
 #### Import mollab protocol module
 from data.user_storage.mollab_modules import Pipetting_Modules_v5 as PM
 from data.user_storage.mollab_modules import LabWare_v3 as LW
